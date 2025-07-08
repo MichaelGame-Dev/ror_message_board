@@ -1,24 +1,14 @@
 # README
+This app is a simple Ruby on Rails message app.
+Very limited styling.
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is taking a typical message board format but adding in some trickier parts for the models. User model is built with Rails 8's built in auth. 
 
-Things you may want to cover:
+The user model has many posts and comments
+Posts have many comments
+Both posts and comments have a polymorphic connection to Posts and comments. The user giving a rating must be unique. So it can either be +1, nothing, or -1.
+The sum of likes on a user's posts and comments are calced.
 
-* Ruby version
+Users can edit their own posts, comments and profile.
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Built unsing Rails 8.02
