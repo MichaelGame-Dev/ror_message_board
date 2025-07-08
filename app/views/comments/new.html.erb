@@ -1,0 +1,18 @@
+<div >
+  <h1 class="font-bold text-4xl">Comments#new</h1>
+  <p>Find me in app/views/comments/new.html.erb</p>
+</div>
+
+<%= form_with model: [@post, @comment] do |f|%>
+
+    <%  if f.object.errors.any? %>
+    <div>
+     <% f.object.errors.full_messages.each do |m| %>
+       <div> <%= m %></div>
+       <% end %>
+    </div>
+    <% end %>
+  <%= f.label :body %>
+  <%= f.text_area :body %>
+  <%= f.submit %>
+  <% end %>

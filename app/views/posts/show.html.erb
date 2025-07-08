@@ -1,0 +1,74 @@
+<h1 class="mb-4" xmlns:b="http://www.w3.org/1999/html">Posts#show</h1>
+<!-- <p class="mb-4">Find me in app/views/posts/show.html.erb</p> -->
+<%= link_to "Return to Index", root_path %>
+<h2 id="post">
+    <%= @post.title %>
+</h2>
+<h2 class="score">
+  <%= @post.total_score %>
+</h2>
+<h2>
+   <%#= button_to "upvote", @comment.scores.create(user: current_user, value: 1) %>
+    <%#= button_to "▲", post_scores_path(@post),
+              params: { value: 1 },
+              method: :post %>
+<%= button_to "▲", post_scores_path(@post),
+              params: { value: 1 },
+              method: :post,
+              class: "vote_button" + (@post.scores.find_by(user: Current.user)&.value == 1 ? " voted" : "") %>
+
+    <%= button_to "▼", post_scores_path(@post),
+              params: { value: -1 },
+              method: :post,
+                  class: "vote_button" + (@post.scores.find_by(user: Current.user)&.value == -1 ? " voted" : "") %>
+</h2>
+<h3>by: <%= @post.user.first_name %></h3>
+<p> <%= @post.body %>
+</p>
+<% if @post.user == Current.user %>
+<div> <%= link_to "Edit Post", edit_post_path %>
+</div>
+<% end %>
+    <hr />
+
+<% if @post.comments.any? %>
+
+    <h3>Comments</h3>
+    <% @post.comments.each do |c| %>
+   <span>
+
+     <%= button_to "▲", comment_scores_path(c),
+                   params: { value: 1 },
+                   method: :post,
+                   class: "vote_button" + (c.scores.find_by(user: Current.user)&.value == 1 ? " voted" : "") %>
+
+     <%= button_to "▼", comment_scores_path(c),
+                   params: { value: -1 },
+                   method: :post,
+                   class: "vote_button" + (c.scores.find_by(user: Current.user)&.value == -1 ? " voted" : "") %>
+   </span>
+    <span><%= c.total_score %></span>
+        <div>
+            <%= c.body %>
+            <br />
+
+            by: <%= c.user.first_name %>
+            <%#= debug c.user %>
+            <% if c.user == @current_user %>
+                <%= link_to "Edit Comment", edit_post_comment_path(@post, c)  %>
+                <% end %>
+        </div>
+        <div>
+        </div>
+    <% end %>
+<% else  %>
+    <p>This post has doesn't have any comments</p>
+<% end %>
+<br />
+<div>
+    <%= link_to "Add A Comment", new_post_comment_path(@post), class: "button" %>
+</div>
+<br />
+<div>
+    <%=  link_to "Back", root_path %>
+</div>

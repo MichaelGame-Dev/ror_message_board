@@ -1,0 +1,121 @@
+#+title: Clone
+
+Magic Link:
+
+https://www.magicalruby.com/implementing-magic-links-in-rails/
+Markdown via stimulus
+https://railsdesigner.com/markdown-textarea/
+
+* Rails Notes
+** Payments
+https://vuink.com/post/eholhc-d-dqri/discode
+https://www.youtube.com/watch?v=niyO8Wo7_q4
+https://github.com/pay-rails/pay
+https://keygen.sh/
+itch
+https://www.paddle.com/pricing
+
+** Books
+Practical Object Oriented Ruby
+
+99 Bottles of OOP
+** To Review
+Rails guides - i'd read the active records basics, associations, query interface as a first
+and the form helpers... especially the naming conventions part
+** Active Record
+Part of the M in MVC. Active Model is also a thing for objects that don't need to be backed by a database.
+- Defined as: "an object that wraps a row in a database table, encapsulates the database access, and adds domain logic to that data."
+Active Record allows us to do the following with Ruby objects:
+- Represent models and their data
+- Represent associations between models
+- Represent inheritance hierarchies through related models
+- Validate models before they get persisted to the database
+- Perform database operations in an OO fashion
+** Hotwire Live reload in dev
+#+begin_src ruby
+# Gemfile
+group :development do
+  gem "hotwire-livereload"
+end
+#+end_src
+
+May need to also run:
+#+begin_src bash
+bundle install
+rails livereload:enable
+#+end_src
+
+** Check model info
+#+begin_src
+model.model_name
+Post.model_name
+#+end_src
+** Rake file
+This is what actually does stuff like db:migrate
+
+** App folder
+Contains folder for assets, stylesheets, images
+Channels > action cable, websockets
+Controllers > what happens when a request comes in
+Helpers > used to help render html, maybe gravatar service to image html
+javascript > hotwire turbo and stimulus
+jobs > background jobs (parse csv, publish time)
+mailers > send emails
+models >
+views > html or json responses
+bin > bundle, rails, rake, setup, etc. bin/dev
+config
+- application.rb settings for all rails env.
+  - Test > run tests against
+  - dev > dev in
+  - production
+- boot.rb - here's where gem file is, runs bundler, bootsnap caches dependencies
+- cable.yaml - configure actioncable backend (pubsub)
+- credentials.yaml - encrypted file (decrypt with master key)
+- database.yaml - how to connect to db
+- environment.rb - inits the Rails instance
+- puma.rb - how puma runs, in prd needs to be set so that the prod server can be taken advantage of
+- routes.rb - route urls
+- storage.yml - where to store files. test maybe in tmp. dev - locally, etc.
+- db folder - sqlite db and migrations
+  - seeds - pre-populate db
+- lib - put extra libraries (maybe extra rake tasks)
+- log - keeps track of requests
+- public - favicon, rails pages like 500, 404, logo
+- storage - file upload storage (empty in git)
+- test - all folders that app has. Create tests to be sure things work
+- temp - test file uploads, cache data
+- vendor - take something like jquery and add to apps
+** Active Record notes
+#+begin_src ruby
+Books.where(user_id: [1, nil])
+#=> select * from books where (user_id = 1 OR user_id IS NULL)
+# instead of
+Books.where("user_id = ? OR user_id is null", 1)
+#+end_src
+** Action Text
+So when adding action text and rich text to a field, you aren't actually adding the field directly to the model, instead action_text has it's own table, possibly called action_text_rich_texts and something like
+
+#+begin_src ruby
+class Product < ApplicationRecord
+  has_rich_text :description # < this
+  validates :name, presence: true
+end
+#+end_src
+
+Essentially ~has_rich_text :description~ is almost creating a view into the ~action_text_rich_texts~ table and telling it the product model and field descr are being used along with the appropriate id of whatever rich text was entered.
+* Post about learning Rails/First Project
+For the game dev side of things, I've been focused on art. In the meantime, I've been working on learning Ruby on Rails since I've already spent so much time in Ruby.
+
+** What I've built
+
+** Some of the challenges
+One of the guiding principles of Rails is 'Convention Over Configuration'. While this can be very helpful for limiting the amount of code you have to write. At times it feels like there's almost a 'secret handshake' that you have to know for some of this. There are so many helper methods and classes
+
+Here's an example. Per the Rails getting started guide, specifically here:
+
+This adds an authentication to our app. Easy enough right? Recently though, I saw the preview for the follow up to this guide. It can be read here:
+
+You'll notice that `Current.user` is used. I checked out the Rails API and found the Current superclass.
+
+But without this guide, I'm not sure how I would actually know about this class.

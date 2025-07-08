@@ -1,0 +1,27 @@
+
+<div>
+  <%=  form_with model: post do |f| %>
+    <%  if f.object.errors.any? %>
+    <div>
+     <% f.object.errors.full_messages.each do |m| %>
+       <div> <%= m %></div>
+       <% end %>
+    </div>
+    <% end %>
+    <div>
+    <%= f.label :title %>
+    <% if post.new_record? %>
+        <%= f.text_field :title %>
+    <% else %>
+        <%= post.title %>
+    <% end %>
+    </div>
+    <div>
+    <%= f.label :body %>
+    <%= f.text_area :body %>
+    </div>
+    <div>
+      <%= f.button %>
+    </div>
+    <% end %>
+</div>
